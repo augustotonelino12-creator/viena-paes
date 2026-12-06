@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viena Pães Matriz — Padaria artesanal em Senador Canedo</title>
+<meta name="description" content="Tradição artesanal, fornadas fresquinhas e o verdadeiro sabor da manhã. Padaria em Senador Canedo - GO, aberta todos os dias a partir das 6h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { cafe:'#0F0C0A', card:'#181310', creme:'#F5EFE6', trigo:'#D99B38' },
+  fontFamily: { serif:['"Cormorant Garamond"','Georgia','serif'], sans:['"Plus Jakarta Sans"','Inter','system-ui','sans-serif'] }
+}}};
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{background:#0F0C0A;color:#F5EFE6;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .grain::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+  .hero-zoom{animation:slowzoom 20s ease-in-out infinite alternate;will-change:transform}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;background:#D99B38;color:#0F0C0A;font-weight:700;padding:.95rem 1.6rem;border-radius:999px;transition:transform .25s,box-shadow .25s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(217,155,56,.55)}
+  .btn-ghost{background:transparent;color:#F5EFE6;border:1px solid rgba(245,239,230,.25)}
+  .btn-ghost:hover{border-color:#D99B38;color:#D99B38;box-shadow:none}
+  :focus-visible{outline:2px solid #D99B38;outline-offset:3px}
+  .tile img,.tile .bg{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .tile:hover .bg{transform:scale(1.08)}
+  .tile .more{transform:translateY(8px);opacity:0;transition:.4s}
+  .tile:hover .more{transform:none;opacity:1}
+  @media (hover:none){.tile .more{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hero-zoom{animation:none}}
+</style>
+</head>
+<body class="grain">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-cafe/90 to-transparent backdrop-blur-[2px]">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+    <a href="#topo" class="flex items-center" aria-label="Viena Pães Matriz">
+      <img src="logo.png" alt="Viena Pães Matriz" class="h-10 md:h-11 w-auto" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
+      <span class="hidden font-serif text-2xl font-semibold tracking-wide">Viena <span class="text-trigo italic font-medium">Pães</span></span>
+    </a>
+    <nav class="hidden md:flex gap-8 text-sm text-creme/70">
+      <a href="#especialidades" class="hover:text-trigo transition">Especialidades</a>
+      <a href="#tradicao" class="hover:text-trigo transition">Nossa casa</a>
+      <a href="#visite" class="hover:text-trigo transition">Visite</a>
+    </nav>
+    <a href="https://wa.me/5562999080070?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido" target="_blank" rel="noopener" class="btn !py-2 !px-4 text-sm"><i data-lucide="message-circle" class="w-4 h-4"></i>Pedir</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="topo" class="relative overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_35%,rgba(217,155,56,.14),transparent_60%)]"></div>
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-16 md:pt-32 md:pb-24 grid md:grid-cols-[1fr_1.05fr] gap-10 md:gap-16 items-center min-h-[100svh]">
+    <div class="order-2 md:order-1">
+      <p class="text-trigo text-sm font-semibold mb-4 flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 fill-trigo"></i>4,1 no Google · Senador Canedo</p>
+      <h1 class="font-serif text-[2.8rem] leading-[1.02] sm:text-6xl lg:text-7xl font-semibold">O calor da fornada que desperta o seu dia</h1>
+      <p class="mt-5 text-creme/70 max-w-md leading-relaxed">Tradição artesanal, fornadas fresquinhas e o verdadeiro sabor da manhã. Roscas açucaradas, pães doces com farofa crocante e café passado na hora.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn wa" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle" class="w-5 h-5"></i>Fazer Pedido no WhatsApp</a>
+        <a class="btn btn-ghost" href="#visite">Ver como chegar</a>
+      </div>
+      <p class="mt-6 text-sm text-creme/55 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-trigo"></i>Aberto todos os dias a partir das 6h. Café no local ou retirada rápida.</p>
+    </div>
+
+    <div class="order-1 md:order-2">
+      <div class="relative w-full aspect-[4/5] sm:aspect-[5/4] md:aspect-auto md:h-[78vh] rounded-3xl overflow-hidden border border-trigo/40 bg-[radial-gradient(circle_at_50%_40%,#3a2512,#181310_70%)] shadow-[0_40px_90px_-20px_rgba(0,0,0,.9),0_0_60px_-20px_rgba(217,155,56,.35)]">
+        <i data-lucide="croissant" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 text-trigo/30"></i>
+        <img src="destaque.jpg" alt="Roscas, pães doces e café fresquinho da Viena Pães Matriz" class="hero-zoom absolute inset-0 w-full h-full object-cover" fetchpriority="high" onerror="this.remove()">
+        <div class="absolute inset-0 bg-gradient-to-t from-cafe/50 via-transparent to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 pointer-events-none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades" class="max-w-7xl mx-auto px-5 md:px-8 py-24 md:py-32">
+  <div class="max-w-2xl mb-12">
+    <h2 class="font-serif text-4xl md:text-6xl font-semibold leading-[1.05]">O que sai do nosso balcão</h2>
+    <p class="mt-4 text-creme/65">Muita variedade de doces e salgados, tudo fresco ao longo do dia.</p>
+  </div>
+  <div class="grid md:grid-cols-6 md:grid-rows-2 gap-4 md:h-[640px]">
+    <a href="#" class="wa tile group relative md:col-span-3 md:row-span-2 min-h-[380px] rounded-[2rem] overflow-hidden bg-card border border-white/5">
+      <div class="bg absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#7a4a17,transparent_55%),radial-gradient(circle_at_80%_90%,#3a2512,transparent_60%)]">
+        <i data-lucide="croissant" class="absolute right-8 top-8 w-24 h-24 text-trigo/25"></i>
+        <img src="paes.jpg" alt="Roscas açucaradas e pães doces com farofa crocante da Viena Pães" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-cafe/90 via-cafe/25 to-transparent"></div>
+      <div class="absolute bottom-0 p-8">
+        <h3 class="font-serif text-4xl md:text-5xl font-semibold">Roscas & pães doces artesanais</h3>
+        <p class="mt-3 text-creme/75 max-w-sm">Roscas açucaradas bem macias e pães doces com farofa crocante, direto do forno.</p>
+        <span class="more mt-4 inline-flex items-center gap-2 text-trigo font-semibold text-sm">Pedir pelo WhatsApp <i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+      </div>
+    </a>
+    <a href="#" class="wa tile group relative md:col-span-3 min-h-[260px] rounded-[2rem] overflow-hidden bg-card border border-white/5">
+      <div class="bg absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,#5b2f3a,transparent_55%)]">
+        <i data-lucide="cake-slice" class="absolute right-8 top-8 w-16 h-16 text-trigo/25"></i>
+        <img src="bolos.jpg" alt="Bolos caseiros com cobertura cremosa" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-cafe/90 via-cafe/20 to-transparent"></div>
+      <div class="absolute bottom-0 p-7">
+        <h3 class="font-serif text-3xl font-semibold">Bolos caseiros & confeitaria</h3>
+        <p class="mt-2 text-creme/75 text-sm max-w-sm">Bolos fofinhos com coberturas cremosas, ideais para o café da tarde.</p>
+      </div>
+    </a>
+    <a href="#" class="wa tile group relative md:col-span-2 min-h-[260px] rounded-[2rem] overflow-hidden bg-card border border-white/5">
+      <div class="bg absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,#6b3b12,transparent_55%)]">
+        <i data-lucide="sandwich" class="absolute right-6 top-6 w-14 h-14 text-trigo/25"></i>
+        <img src="lanches.jpg" alt="Lanches na chapa e salgados feitos na hora" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-cafe/90 via-cafe/20 to-transparent"></div>
+      <div class="absolute bottom-0 p-7">
+        <h3 class="font-serif text-3xl font-semibold">Lanches na chapa & salgados</h3>
+        <p class="mt-2 text-creme/75 text-sm">Pão na chapa, sanduíches completos feitos na hora e salgados variados.</p>
+      </div>
+    </a>
+    <a href="#" class="wa tile group relative md:col-span-1 min-h-[260px] rounded-[2rem] overflow-hidden bg-trigo text-cafe border border-white/5">
+      <div class="bg absolute inset-0 bg-trigo">
+        <img src="cafe.jpg" alt="Café fresquinho, espresso e bebidas geladas" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.parentNode.className='bg absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,#7a4a17,#181310_75%)]';this.remove()">
+      </div>
+      <div class="img-shade absolute inset-0 bg-gradient-to-t from-cafe/90 via-cafe/30 to-transparent"></div>
+      <div class="relative p-6 h-full flex flex-col justify-between">
+        <i data-lucide="coffee" class="w-10 h-10 text-trigo"></i>
+        <div>
+          <h3 class="font-serif text-3xl font-bold leading-none text-creme">Cafeteria & bebidas</h3>
+          <p class="mt-2 text-sm leading-snug text-creme/80">Café fresquinho, espresso e bebidas geladas.</p>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- POR QUE -->
+<section id="tradicao" class="bg-card border-y border-white/5">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-24 md:py-32 grid md:grid-cols-[1fr_1.2fr] gap-14">
+    <div>
+      <h2 class="font-serif text-4xl md:text-6xl font-semibold leading-[1.05]">Por que escolher a Viena Pães</h2>
+      <p class="mt-5 text-creme/65 max-w-sm leading-relaxed">Uma padaria de bairro no Residencial Morada do Bosque II, feita para quem gosta de pão quente e de ser bem recebido.</p>
+      <div class="mt-8 inline-flex items-center gap-3 border border-trigo/30 rounded-full pl-4 pr-5 py-2">
+        <span class="flex text-trigo"><i data-lucide="star" class="w-4 h-4 fill-trigo"></i><i data-lucide="star" class="w-4 h-4 fill-trigo"></i><i data-lucide="star" class="w-4 h-4 fill-trigo"></i><i data-lucide="star" class="w-4 h-4 fill-trigo"></i><i data-lucide="star" class="w-4 h-4"></i></span>
+        <span class="text-sm"><b>4,1</b> no Google</span>
+      </div>
+    </div>
+    <ul class="divide-y divide-white/10">
+      <li class="py-6 flex gap-5"><i data-lucide="map-pin" class="w-6 h-6 text-trigo shrink-0 mt-1"></i><div><h3 class="font-serif text-2xl font-semibold">Tradição no Morada do Bosque II</h3><p class="text-creme/65 mt-1">Somos parte da rotina da vizinhança, em Senador Canedo.</p></div></li>
+      <li class="py-6 flex gap-5"><i data-lucide="flame" class="w-6 h-6 text-trigo shrink-0 mt-1"></i><div><h3 class="font-serif text-2xl font-semibold">Fornadas a partir das 6h</h3><p class="text-creme/65 mt-1">Os clientes destacam produtos sempre frescos e muita variedade de doces e salgados.</p></div></li>
+      <li class="py-6 flex gap-5"><i data-lucide="sparkles" class="w-6 h-6 text-trigo shrink-0 mt-1"></i><div><h3 class="font-serif text-2xl font-semibold">Ambiente limpo e organizado</h3><p class="text-creme/65 mt-1">Um lugar tranquilo para tomar o café sem pressa.</p></div></li>
+      <li class="py-6 flex gap-5"><i data-lucide="heart-handshake" class="w-6 h-6 text-trigo shrink-0 mt-1"></i><div><h3 class="font-serif text-2xl font-semibold">Atendimento acolhedor</h3><p class="text-creme/65 mt-1">Você é recebido pelo nome e sai com o pão ainda quente.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="visite" class="max-w-5xl mx-auto px-5 md:px-8 py-24 md:py-32">
+  <div class="rounded-[2rem] border border-trigo/30 bg-card overflow-hidden grid md:grid-cols-[1.2fr_.8fr] shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)]">
+    <div class="p-8 md:p-12">
+      <h2 class="font-serif text-4xl md:text-5xl font-semibold leading-[1.05]">Venha tomar o café da manhã com a gente</h2>
+      <address class="not-italic mt-8 flex gap-4">
+        <i data-lucide="map-pin" class="w-6 h-6 text-trigo shrink-0"></i>
+        <p class="text-creme/80 leading-relaxed">R. da Divisa - Res. Morada do Bosque II<br>Senador Canedo - GO, 75250-652</p>
+      </address>
+      <div class="mt-5 flex gap-4"><i data-lucide="phone" class="w-6 h-6 text-trigo shrink-0"></i><a href="tel:+5562999080070" class="text-creme/80 hover:text-trigo">(62) 99908-0070</a></div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=R.+da+Divisa+Res.+Morada+do+Bosque+II+Senador+Canedo+GO+75250-652" target="_blank" rel="noopener"><i data-lucide="navigation" class="w-5 h-5"></i>Traçar rota</a>
+        <a class="btn btn-ghost wa" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle" class="w-5 h-5"></i>Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="bg-[radial-gradient(circle_at_30%_20%,#4a2e12,#0F0C0A_80%)] p-8 md:p-12 flex flex-col justify-center border-t md:border-t-0 md:border-l border-white/10">
+      <i data-lucide="clock" class="w-7 h-7 text-trigo"></i>
+      <p class="mt-4 text-creme/60 text-sm">Aberto todos os dias</p>
+      <p class="font-serif text-6xl font-semibold text-trigo leading-none mt-1">6h<span class="text-2xl text-creme/70 ml-2">da manhã</span></p>
+      <p class="mt-3 text-creme/60 text-sm">A primeira fornada já está à sua espera.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row gap-6 md:items-center justify-between text-sm text-creme/60">
+    <div>
+      <p class="font-serif text-2xl text-creme">Viena Pães Matriz</p>
+      <p class="mt-1">R. da Divisa - Res. Morada do Bosque II, Senador Canedo - GO, 75250-652</p>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-trigo transition" aria-label="Instagram"><i data-lucide="instagram" class="w-5 h-5"></i>Instagram</a>
+      <a href="tel:+5562999080070" class="hover:text-trigo transition">(62) 99908-0070</a>
+    </div>
+  </div>
+  <p class="text-center text-xs text-creme/35 pb-8">© <span id="ano"></span> Viena Pães Matriz</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+const WA = "https://wa.me/5562999080070?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido";
+document.querySelectorAll('.wa').forEach(a => { a.href = WA; });
+document.getElementById('ano').textContent = new Date().getFullYear();
+lucide.createIcons();
+</script>
+</body>
+</html>
