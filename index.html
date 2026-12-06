@@ -20,9 +20,8 @@ tailwind.config = { theme: { extend: {
   body{background:#0F0C0A;color:#F5EFE6;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   .grain::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .vignette{background:radial-gradient(ellipse at center,transparent 52%,rgba(15,12,10,.75) 100%)}
-  .step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);pointer-events:none}
-  .step.on{pointer-events:auto}
+  @keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+  .hero-zoom{animation:slowzoom 20s ease-in-out infinite alternate;will-change:transform}
   .btn{display:inline-flex;align-items:center;gap:.6rem;background:#D99B38;color:#0F0C0A;font-weight:700;padding:.95rem 1.6rem;border-radius:999px;transition:transform .25s,box-shadow .25s}
   .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(217,155,56,.55)}
   .btn-ghost{background:transparent;color:#F5EFE6;border:1px solid rgba(245,239,230,.25)}
@@ -33,7 +32,7 @@ tailwind.config = { theme: { extend: {
   .tile .more{transform:translateY(8px);opacity:0;transition:.4s}
   .tile:hover .more{transform:none;opacity:1}
   @media (hover:none){.tile .more{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hero-zoom{animation:none}}
 </style>
 </head>
 <body class="grain">
@@ -41,7 +40,10 @@ tailwind.config = { theme: { extend: {
 <!-- NAV -->
 <header class="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-cafe/90 to-transparent backdrop-blur-[2px]">
   <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
-    <a href="#topo" class="font-serif text-2xl font-semibold tracking-wide">Viena <span class="text-trigo italic font-medium">Pães</span></a>
+    <a href="#topo" class="flex items-center" aria-label="Viena Pães Matriz">
+      <img src="logo.png" alt="Viena Pães Matriz" class="h-10 md:h-11 w-auto" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
+      <span class="hidden font-serif text-2xl font-semibold tracking-wide">Viena <span class="text-trigo italic font-medium">Pães</span></span>
+    </a>
     <nav class="hidden md:flex gap-8 text-sm text-creme/70">
       <a href="#especialidades" class="hover:text-trigo transition">Especialidades</a>
       <a href="#tradicao" class="hover:text-trigo transition">Nossa casa</a>
@@ -51,50 +53,29 @@ tailwind.config = { theme: { extend: {
   </div>
 </header>
 
-<!-- HERO SCROLLYTELLING -->
-<section id="topo" class="relative h-[300vh]">
-  <div class="sticky top-0 h-screen overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_40%,rgba(217,155,56,.14),transparent_60%)]"></div>
-    <div class="relative h-full max-w-7xl mx-auto px-5 md:px-8 pt-20 pb-6 grid md:grid-cols-[1.1fr_.9fr] gap-6 md:gap-16 items-center grid-rows-[auto_1fr] md:grid-rows-1">
-
-      <!-- Moldura do vídeo (no mobile aparece primeiro) -->
-      <div class="md:order-2 flex justify-center">
-        <div class="relative w-[58vw] max-w-[270px] md:w-full md:max-w-[400px] aspect-[9/14] md:aspect-[9/15] max-h-[38vh] md:max-h-[78vh] rounded-3xl overflow-hidden border border-trigo/40 shadow-[0_40px_90px_-20px_rgba(0,0,0,.9),0_0_60px_-20px_rgba(217,155,56,.35)] bg-card">
-          <video id="vid" class="absolute inset-0 w-full h-full object-cover scale-110" src="viena-rosca.mp4" muted playsinline preload="auto"></video>
-          <!-- Fallback -->
-          <div id="fallback" class="hidden absolute inset-0 flex-col items-center justify-center text-center p-6 bg-[radial-gradient(circle_at_50%_40%,#3a2512,#181310_70%)]">
-            <i data-lucide="croissant" class="w-14 h-14 text-trigo mb-4"></i>
-            <p class="font-serif text-2xl">Fornada saindo do forno</p>
-            <p class="text-xs text-creme/50 mt-2 max-w-[200px]">Coloque o arquivo <b>viena-rosca.mp4</b> na mesma pasta deste HTML para ativar o vídeo.</p>
-          </div>
-          <div class="vignette absolute inset-0 pointer-events-none"></div>
-          <div class="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/5 pointer-events-none"></div>
-        </div>
+<!-- HERO -->
+<section id="topo" class="relative overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_35%,rgba(217,155,56,.14),transparent_60%)]"></div>
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-16 md:pt-32 md:pb-24 grid md:grid-cols-[1fr_1.05fr] gap-10 md:gap-16 items-center min-h-[100svh]">
+    <div class="order-2 md:order-1">
+      <p class="text-trigo text-sm font-semibold mb-4 flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 fill-trigo"></i>4,1 no Google · Senador Canedo</p>
+      <h1 class="font-serif text-[2.8rem] leading-[1.02] sm:text-6xl lg:text-7xl font-semibold">O calor da fornada que desperta o seu dia</h1>
+      <p class="mt-5 text-creme/70 max-w-md leading-relaxed">Tradição artesanal, fornadas fresquinhas e o verdadeiro sabor da manhã. Roscas açucaradas, pães doces com farofa crocante e café passado na hora.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn wa" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle" class="w-5 h-5"></i>Fazer Pedido no WhatsApp</a>
+        <a class="btn btn-ghost" href="#visite">Ver como chegar</a>
       </div>
+      <p class="mt-6 text-sm text-creme/55 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-trigo"></i>Aberto todos os dias a partir das 6h. Café no local ou retirada rápida.</p>
+    </div>
 
-      <!-- Textos -->
-      <div class="md:order-1 relative min-h-0 h-full md:h-[70vh]">
-        <div class="step" data-step>
-          <p class="text-trigo text-sm font-semibold mb-4 flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 fill-trigo"></i>4,1 no Google · Senador Canedo</p>
-          <h1 class="font-serif text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl font-semibold">O calor da fornada que desperta o seu dia</h1>
-          <p class="mt-5 text-creme/70 max-w-md leading-relaxed">Tradição artesanal, fornadas fresquinhas e o verdadeiro sabor da manhã.</p>
-          <div class="mt-7"><a class="btn wa" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle" class="w-5 h-5"></i>Fazer Pedido no WhatsApp</a></div>
-        </div>
-        <div class="step" data-step>
-          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">Roscas açucaradas, farofa crocante e café na hora</h2>
-          <p class="mt-5 text-creme/70 max-w-md leading-relaxed">Roscas macias cobertas de açúcar, pães doces com farofa que estala na primeira mordida e um café passado na hora para acompanhar.</p>
-        </div>
-        <div class="step" data-step>
-          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">Tome o café da manhã aqui, ou leve quentinho</h2>
-          <p class="mt-5 text-creme/70 max-w-md leading-relaxed">Sente-se no salão, ou peça pelo WhatsApp e retire sem fila. Abrimos todos os dias às 6h.</p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a class="btn wa" href="#" target="_blank" rel="noopener"><i data-lucide="shopping-bag" class="w-5 h-5"></i>Encomendar retirada</a>
-            <a class="btn btn-ghost" href="#visite">Ver como chegar</a>
-          </div>
-        </div>
+    <div class="order-1 md:order-2">
+      <div class="relative w-full aspect-[4/5] sm:aspect-[5/4] md:aspect-auto md:h-[78vh] rounded-3xl overflow-hidden border border-trigo/40 bg-[radial-gradient(circle_at_50%_40%,#3a2512,#181310_70%)] shadow-[0_40px_90px_-20px_rgba(0,0,0,.9),0_0_60px_-20px_rgba(217,155,56,.35)]">
+        <i data-lucide="croissant" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 text-trigo/30"></i>
+        <img src="destaque.jpg" alt="Roscas, pães doces e café fresquinho da Viena Pães Matriz" class="hero-zoom absolute inset-0 w-full h-full object-cover" fetchpriority="high" onerror="this.remove()">
+        <div class="absolute inset-0 bg-gradient-to-t from-cafe/50 via-transparent to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 pointer-events-none"></div>
       </div>
     </div>
-    <div id="bar" class="absolute left-0 bottom-0 h-[3px] bg-trigo origin-left scale-x-0 w-full"></div>
   </div>
 </section>
 
@@ -215,59 +196,11 @@ tailwind.config = { theme: { extend: {
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 const WA = "https://wa.me/5562999080070?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido";
 document.querySelectorAll('.wa').forEach(a => { a.href = WA; });
 document.getElementById('ano').textContent = new Date().getFullYear();
 lucide.createIcons();
-
-gsap.registerPlugin(ScrollTrigger);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const vid = document.getElementById('vid');
-const fb = document.getElementById('fallback');
-const steps = [...document.querySelectorAll('[data-step]')];
-const bar = document.getElementById('bar');
-
-// Troca de textos: 0% / 40% / 80%
-let current = -1;
-function showStep(i){
-  if (i === current) return;
-  current = i;
-  steps.forEach((el, idx) => {
-    const on = idx === i;
-    el.classList.toggle('on', on);
-    gsap.to(el, { opacity: on ? 1 : 0, y: on ? 0 : (idx < i ? -24 : 24), duration: reduce ? 0 : .5, ease: 'power2.out', overwrite: true });
-  });
-}
-showStep(0);
-
-function showFallback(){ fb.classList.remove('hidden'); fb.classList.add('flex'); vid.classList.add('hidden'); }
-vid.addEventListener('error', showFallback);
-setTimeout(() => { if (vid.readyState === 0 && vid.networkState === 3) showFallback(); }, 1500);
-
-function setupVideo(){
-  const proxy = { t: 0 };
-  vid.pause();
-  gsap.to(proxy, {
-    t: 1, ease: 'none',
-    scrollTrigger: { trigger: '#topo', start: 'top top', end: 'bottom bottom', scrub: 1 },
-    onUpdate(){ if (vid.duration && !reduce) vid.currentTime = proxy.t * vid.duration; }
-  });
-}
-if (vid.readyState >= 1) setupVideo(); else vid.addEventListener('loadedmetadata', setupVideo, { once: true });
-// iOS: destrava a decodificação do vídeo no primeiro toque
-addEventListener('touchstart', () => { vid.play().then(() => vid.pause()).catch(()=>{}); }, { once: true, passive: true });
-
-ScrollTrigger.create({
-  trigger: '#topo', start: 'top top', end: 'bottom bottom',
-  onUpdate(self){
-    const p = self.progress;
-    showStep(p < .27 ? 0 : p < .67 ? 1 : 2);
-    gsap.set(bar, { scaleX: p });
-  }
-});
 </script>
 </body>
 </html>
